@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MadelineBookMarks.com | 3D Enchanted Witch Library Game</title>
+  <meta name="description" content="Play MadelineBookMarks.com, a magical 3D witch library game for kids. Fling silky 3D bookmarks at giggly spellbooks, forge your own 3D bookmark, and explore enchanted realms." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 36'%3E%3Cpath d='M4 3C4 1.9 4.9 1 6 1h16c1.1 0 2 .9 2 2v30L14 26 4 33V3z' fill='%23B83254' stroke='%23E8B54C' stroke-width='2'/%3E%3Cpath d='M14 9l1.8 4.2 4.5.4-3.4 2.9 1 4.5-3.9-2.4-3.9 2.4 1-4.5-3.4-2.9 4.5-.4L14 9z' fill='%23FBF5E8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="view-play is-welcome">
+  <!-- Full-Viewport Live 3D Witch Library Canvas -->
+  <canvas id="world-canvas" class="world-canvas" aria-label="Interactive 3D enchanted witch library game"></canvas>
+
+  <!-- Graceful WebGL Fallback Notice (only shown if WebGL fails) -->
+  <div id="webgl-fallback" class="webgl-fallback" hidden role="alert">
+    <div class="fallback-card">
+      <h1>Madeline BookMarks</h1>
+      <p>Your browser could not start the 3D enchanted library view. Please enable WebGL or open this page in a modern browser to play.</p>
+    </div>
+  </div>
+
+  <!-- Compact Floating Top Bar -->
+  <header class="top-bar" id="top-bar">
+    <button type="button" class="brand-wordmark" id="brand-home-btn" aria-label="MadelineBookMarks Home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 28 36" width="22" height="28" fill="none">
+          <path d="M4 3C4 1.895 4.895 1 6 1H22C23.105 1 24 1.895 24 3V33L14 26L4 33V3Z" fill="#B83254" stroke="#E8B54C" stroke-width="2" />
+          <path d="M14 9L15.8 13.2L20.3 13.6L16.9 16.5L17.9 21L14 18.6L10.1 21L11.1 16.5L7.7 13.6L12.2 13.2L14 9Z" fill="#FBF5E8" />
+        </svg>
+      </span>
+      <span class="brand-text">MadelineBookMarks</span>
+    </button>
+
+    <nav class="view-switcher" role="tablist" aria-label="Main views" id="view-switcher">
+      <button type="button" role="tab" id="tab-play" class="view-tab is-active" data-view="play" aria-selected="true">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="6 4 16 10 6 16 6 4" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Play 3D</span>
+      </button>
+      <button type="button" role="tab" id="tab-forge" class="view-tab" data-view="forge" aria-selected="false">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 3h10a1 1 0 0 1 1 1v13l-6-4-6 4V4a1 1 0 0 1 1-1z" />
+          <path d="M10 6.5l.8 1.8 2 .2-1.5 1.3.4 2-1.7-1-1.7 1 .4-2-1.5-1.3 2-.2.8-1.8z" fill="currentColor" stroke="none" />
+        </svg>
+        <span>3D Forge</span>
+      </button>
+      <button type="button" role="tab" id="tab-realms" class="view-tab" data-view="realms" aria-selected="false">
+        <svg class="tab-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 2.5l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L10 2.5z" />
+        </svg>
+        <span>Realms &amp; Crew</span>
+      </button>
+    </nav>
+
+    <div class="top-bar-right">
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Toggle sound effects" title="Sound effects">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Play View HUD (Floating pills that never block the 3D scene) -->
+  <div class="play-hud" id="play-hud" aria-label="Game status and ribbon controls">
+    <div class="hud-top-row">
+      <!-- Top-Left Stats Pill -->
+      <div class="hud-pill hud-stats-pill" aria-live="polite">
+        <div class="hud-stat hud-chapter-stat" id="hud-chapter-wrap">
+          <span class="hud-label" id="hud-chapter-label">Ch. 1</span>
+          <span class="hud-value hud-chapter-val" id="hud-chapter">0/6</span>
+        </div>
+        <div class="hud-divider" id="hud-chapter-divider" aria-hidden="true"></div>
+        <div class="hud-lanterns" id="hud-lanterns" aria-label="Enchanted Lanterns remaining">
+          <span class="lantern-icon is-lit" aria-hidden="true">
+            <svg viewBox="0 0 20 24" width="16" height="20" fill="none">
+              <path d="M7 3h6M8 3v2h4V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 6h8l2 10-2 5H6l-2-5 2-10z" fill="currentColor" stroke="#FBF5E8" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M10 9.5c1.5 1.8 2 3.2 2 4.2a2 2 0 1 1-4 0c0-1 .5-2.4 2-4.2z" fill="#FFF8DC"/>
+            </svg>
+          </span>
+          <span class="lantern-icon is-lit" aria-hidden="true">
+            <svg viewBox="0 0 20 24" width="16" height="20" fill="none">
+              <path d="M7 3h6M8 3v2h4V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 6h8l2 10-2 5H6l-2-5 2-10z" fill="currentColor" stroke="#FBF5E8" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M10 9.5c1.5 1.8 2 3.2 2 4.2a2 2 0 1 1-4 0c0-1 .5-2.4 2-4.2z" fill="#FFF8DC"/>
+            </svg>
+          </span>
+          <span class="lantern-icon is-lit" aria-hidden="true">
+            <svg viewBox="0 0 20 24" width="16" height="20" fill="none">
+              <path d="M7 3h6M8 3v2h4V3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M6 6h8l2 10-2 5H6l-2-5 2-10z" fill="currentColor" stroke="#FBF5E8" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M10 9.5c1.5 1.8 2 3.2 2 4.2a2 2 0 1 1-4 0c0-1 .5-2.4 2-4.2z" fill="#FFF8DC"/>
+            </svg>
+          </span>
+        </div>
+        <div class="hud-divider" id="hud-lanterns-divider" aria-hidden="true"></div>
+        <div class="hud-stat">
+          <span class="hud-label">Points</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-divider" id="hud-best-divider" aria-hidden="true"></div>
+        <div class="hud-stat" id="hud-best-stat">
+          <span class="hud-label">Best</span>
+          <span class="hud-value" id="hud-best">0</span>
+        </div>
+        <div class="hud-divider" aria-hidden="true"></div>
+        <div class="hud-stat" id="hud-streak-stat">
+          <span class="hud-label">Streak</span>
+          <span class="hud-value hud-streak-val" id="hud-streak">0</span>
+        </div>
+        <div class="hud-divider" id="hud-timer-divider" hidden aria-hidden="true"></div>
+        <div class="hud-stat hud-timer-stat" id="hud-timer-wrap" hidden>
+          <span class="hud-label">Time</span>
+          <span class="hud-value hud-timer-val" id="hud-timer">60s</span>
+        </div>
+      </div>
+
+      <!-- Center: Barnaby's 3-Step Spell Recipe Pill -->
+      <div class="hud-pill hud-recipe-pill" id="recipe-pill" aria-live="polite" title="Calm these 3 colors in order for +120 pts, +1 Wild Star, and +1 Lantern!">
+        <span class="hud-label recipe-label">Spell</span>
+        <div class="recipe-steps" id="recipe-steps"></div>
+        <span class="recipe-reward" id="recipe-reward">+120</span>
+      </div>
+
+      <!-- Top-Right Moonlight + Mode Switcher + New Round Pill -->
+      <div class="hud-pill hud-controls-pill">
+        <div class="moon-meter" id="moon-meter">
+          <div class="moon-meter-head">
+            <span class="hud-label moon-title" id="moon-label">Moonlight</span>
+            <span class="hud-label moon-count" id="moon-count">0 / 10</span>
+          </div>
+          <div class="moon-track" role="progressbar" aria-labelledby="moon-label" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="moon-progressbar">
+            <div class="moon-fill" id="moon-fill"></div>
+          </div>
+        </div>
+
+        <div class="pace-switcher" role="radiogroup" aria-label="Game mode" id="pace-switcher">
+          <button type="button" role="radio" aria-checked="true" class="pace-btn is-active" id="pace-quest" data-pace="quest">Quest</button>
+          <button type="button" role="radio" aria-checked="false" class="pace-btn" id="pace-rush" data-pace="rush">60s Rush</button>
+          <button type="button" role="radio" aria-checked="false" class="pace-btn" id="pace-cozy" data-pace="cozy">Cozy</button>
+        </div>
+
+        <button type="button" class="icon-pill-btn" id="new-round-btn" title="Start a fresh round" aria-label="Start a fresh round">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span class="new-round-label">New</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Cluster: Companion Bubble + Tactile Ribbon Dock -->
+    <div class="hud-bottom-cluster">
+      <div class="companion-bubble" id="companion-bubble" aria-live="polite" hidden>
+        <img src="./assets/cauldron-pip.jpg" alt="Library friend" class="companion-avatar" id="companion-avatar" />
+        <p class="companion-text" id="companion-text">Match the ribbon color to the book before its hex ring turns red!</p>
+      </div>
+
+      <div class="ribbon-dock" id="ribbon-dock" role="toolbar" aria-label="Select silk bookmark ribbon">
+        <div class="ribbon-family-group" id="ribbon-family-group"></div>
+        <button type="button" class="ribbon-btn ribbon-custom-btn" id="ribbon-custom-btn" data-ribbon="custom" hidden aria-pressed="false">
+          <span class="ribbon-key-hint" aria-hidden="true">5</span>
+          <span class="ribbon-swatch-wrap" id="ribbon-custom-swatch"></span>
+          <span class="ribbon-btn-label" id="ribbon-custom-label">My Bookmark</span>
+          <span class="spool-pips" id="ribbon-custom-spools" aria-hidden="true"></span>
+          <span class="ribbon-badge-pill">Custom</span>
+        </button>
+        <button type="button" class="ribbon-btn ribbon-wild-btn" id="ribbon-wild-btn" data-ribbon="wild" aria-pressed="false" title="Wild Rainbow Star clears every hexed book and pierces shields! (Key 6 or W)">
+          <span class="ribbon-key-hint" aria-hidden="true">W</span>
+          <span class="ribbon-swatch-wrap" id="ribbon-wild-swatch"></span>
+          <span class="ribbon-btn-label">Wild Star</span>
+          <span class="wild-charge-badge" id="wild-charge-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Start Overlay (Shown on initial load over the live 3D library) -->
+  <section class="overlay-backdrop welcome-backdrop" id="welcome-overlay" aria-labelledby="welcome-title">
+    <div class="storybook-card welcome-card">
+      <div class="card-ornament" aria-hidden="true">
+        <svg viewBox="0 0 40 50" width="38" height="48" fill="none">
+          <path d="M5 4C5 2.343 6.343 1 8 1H32C33.657 1 35 2.343 35 4V46L20 35.5L5 46V4Z" fill="#B83254" stroke="#E8B54C" stroke-width="2.4" />
+          <path d="M20 11L22.7 17.3L29.5 17.9L24.4 22.3L25.9 29L20 25.4L14.1 29L15.6 22.3L10.5 17.9L17.3 17.3L20 11Z" fill="#FBF5E8" />
+        </svg>
+      </div>
+
+      <h1 id="welcome-title" class="welcome-title">Madeline BookMarks</h1>
+      <p class="welcome-tagline">Outsmart ticking hexed spellbooks with Color-Lock ribbons, Spell Recipes, and charged 3D slingshots.</p>
+
+      <ul class="welcome-cues" aria-label="How to play">
+        <li class="welcome-cue">
+          <span class="cue-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span>Color-Lock: wrong ribbons bounce right off!</span>
+        </li>
+        <li class="welcome-cue">
+          <span class="cue-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </span>
+          <span>Calm ticking Hex rings before they zap a Lantern</span>
+        </li>
+        <li class="welcome-cue">
+          <span class="cue-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" />
+            </svg>
+          </span>
+          <span>Follow Spell Recipes and drag Slingshots to refund spools</span>
+        </li>
+      </ul>
+
+      <button type="button" class="btn-primary btn-welcome-play" id="start-play-btn">Start Spell Quest!</button>
+      <p class="welcome-foot-hint">When glowing rings appear, tap Pip for a Wild Star or Clover for Time-Purr Slow-Mo!</p>
+    </div>
+  </section>
+
+  <!-- Round Over Celebration / Quest Game Over Overlay -->
+  <section class="overlay-backdrop" id="round-overlay" hidden aria-labelledby="round-over-title">
+    <div class="storybook-card round-card">
+      <div class="round-medal" id="round-over-medal" aria-hidden="true">
+        <svg viewBox="0 0 56 56" width="54" height="54" fill="none">
+          <circle cx="28" cy="28" r="24" fill="#E8B54C" stroke="#B83254" stroke-width="3" />
+          <path d="M28 13l4.2 8.7 9.6 1.3-7 6.8 1.7 9.5L28 34.8l-8.5 4.5 1.7-9.5-7-6.8 9.6-1.3L28 13z" fill="#FBF5E8" />
+        </svg>
+      </div>
+      <h2 id="round-over-title" class="modal-title">The Hexes Got Too Rowdy!</h2>
+      <p class="round-subtitle" id="round-over-subtitle">All 3 Enchanted Lanterns blinked out. Ready to rematch?</p>
+
+      <div class="round-stats-row">
+        <div class="round-stat-box">
+          <span class="round-stat-label">Points</span>
+          <span class="round-stat-num" id="round-over-score">0</span>
+        </div>
+        <div class="round-stat-box">
+          <span class="round-stat-label" id="round-over-mid-label">Chapter</span>
+          <span class="round-stat-num" id="round-over-mid">1</span>
+        </div>
+        <div class="round-stat-box">
+          <span class="round-stat-label" id="round-over-right-label">Recipes</span>
+          <span class="round-stat-num" id="round-over-right">0</span>
+        </div>
+      </div>
+
+      <p class="round-unlock-note" id="round-over-unlock" hidden></p>
+
+      <div class="round-actions">
+        <button type="button" class="btn-primary" id="replay-rush-btn">Try Quest Again!</button>
+        <button type="button" class="btn-secondary" id="switch-cozy-btn">Cozy Practice</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Bookmark Forge Studio Overlay -->
+  <section class="studio-backdrop" id="forge-panel" hidden aria-labelledby="forge-heading">
+    <div class="studio-modal forge-modal">
+      <div class="studio-modal-header">
+        <div>
+          <h2 id="forge-heading" class="modal-title">3D Bookmark Forge</h2>
+          <p class="modal-subtitle">Spin your 3D bookmark 360 degrees, pick a magic finish, and equip it right into the game!</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-forge-btn" aria-label="Return to Play 3D">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-modal-body">
+        <div class="forge-grid">
+          <!-- Left Column: Live Interactive 3D Turntable -->
+          <div class="forge-stage-col">
+            <div class="forge-turntable-frame">
+              <canvas id="forge-canvas" class="forge-canvas" aria-label="Interactive 3D bookmark turntable preview"></canvas>
+              <div class="forge-drag-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10a7 7 0 0 1 12-4.9" />
+                  <polyline points="15 2 15 6 11 6" />
+                  <path d="M17 10a7 7 0 0 1-12 4.9" />
+                  <polyline points="5 18 5 14 9 14" />
+                </svg>
+                <span>Drag to spin 360°</span>
+              </div>
+              <div class="forge-preview-banner">
+                <span class="forge-preview-name" id="forge-preview-name">Starlight Ribbon</span>
+                <span class="forge-preview-finish" id="forge-preview-finish">Star Glitter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Kid-Friendly Tactile Controls -->
+          <form id="forge-form" class="forge-controls-col" novalidate>
+            <div class="forge-field">
+              <label for="forge-name-input" class="forge-label">Bookmark Name</label>
+              <input
+                type="text"
+                id="forge-name-input"
+                class="forge-text-input"
+                maxlength="22"
+                value="Starlight Ribbon"
+                placeholder="Moonberry Charm"
+              />
+            </div>
+
+            <fieldset class="forge-field">
+              <legend class="forge-label">Ribbon Color</legend>
+              <div class="swatch-row" id="forge-color-row"></div>
+            </fieldset>
+
+            <fieldset class="forge-field">
+              <legend class="forge-label">Magic Finish</legend>
+              <div class="chip-row" id="forge-finish-row"></div>
+              <p class="forge-perk-callout" id="forge-perk-callout"></p>
+            </fieldset>
+
+            <fieldset class="forge-field">
+              <legend class="forge-label">Silk Pattern</legend>
+              <div class="chip-row" id="forge-pattern-row"></div>
+            </fieldset>
+
+            <fieldset class="forge-field">
+              <legend class="forge-label">3D Charm Medallion</legend>
+              <div class="chip-row" id="forge-charm-row"></div>
+            </fieldset>
+
+            <fieldset class="forge-field">
+              <legend class="forge-label">Tassel Shade</legend>
+              <div class="swatch-row" id="forge-tassel-row"></div>
+            </fieldset>
+
+            <div class="forge-actions">
+              <button type="submit" class="btn-primary" id="forge-equip-btn">Equip in 3D Game!</button>
+              <button type="button" class="btn-secondary" id="forge-print-btn">Print Real Bookmark</button>
+            </div>
+            <p class="forge-feedback" id="forge-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Saved Custom Bookmarks Strip -->
+        <div class="forge-saved-band">
+          <div class="saved-band-head">
+            <h3 class="section-subhead">My Forged Bookmarks</h3>
+            <span class="saved-band-tip">Click any saved bookmark to equip it right away</span>
+          </div>
+          <div class="forge-saved-list" id="forge-saved-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Realms, Trophies & Crew Panel Overlay -->
+  <section class="studio-backdrop" id="realms-panel" hidden aria-labelledby="realms-heading">
+    <div class="studio-modal realms-modal">
+      <div class="studio-modal-header">
+        <div>
+          <h2 id="realms-heading" class="modal-title">Realms, Trophies &amp; Crew</h2>
+          <p class="modal-subtitle">Switch your live 3D witch library realm, collect shiny badges, and chat with the library friends.</p>
+        </div>
+        <div class="header-stars-wrap">
+          <div class="lifetime-pill">
+            <span class="lifetime-label">Library Stars</span>
+            <span class="lifetime-num" id="lifetime-points">0</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="close-realms-btn" aria-label="Return to Play 3D">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-modal-body">
+        <!-- Live 3D Realms Selector -->
+        <div class="panel-section">
+          <div class="panel-section-head">
+            <h3 class="section-subhead">Live 3D Realms</h3>
+            <span class="section-hint" id="realm-active-hint">Click any unlocked realm to transform your 3D library</span>
+          </div>
+          <div class="realms-grid" id="realms-grid"></div>
+        </div>
+
+        <!-- 8 Collectible Trophies -->
+        <div class="panel-section">
+          <div class="panel-section-head">
+            <h3 class="section-subhead">Collectible Trophies</h3>
+            <span class="section-hint" id="trophy-count-label">0 / 8 Unlocked</span>
+          </div>
+          <div class="trophies-grid" id="trophies-grid"></div>
+        </div>
+
+        <!-- Library Crew Strip -->
+        <div class="panel-section">
+          <div class="panel-section-head">
+            <h3 class="section-subhead">Library Crew</h3>
+            <span class="section-hint">Tap any friend to hear a new magical tip!</span>
+          </div>
+          <div class="crew-grid" id="crew-grid"></div>
+        </div>
+
+        <!-- Panel Footer with Safe Reset -->
+        <footer class="panel-footer">
+          <p class="panel-footer-note">MadelineBookMarks.com keeps all scores, trophies, and custom 3D bookmarks safely on this device. No ads and no accounts.</p>
+          <div class="reset-controls">
+            <button type="button" class="btn-ghost-danger" id="reset-progress-btn">Reset saved progress</button>
+            <div class="reset-confirm" id="reset-confirm" hidden>
+              <span class="reset-confirm-text">Clear scores, trophies, and custom bookmarks?</span>
+              <button type="button" class="btn-confirm-yes" id="reset-confirm-yes">Yes, clear</button>
+              <button type="button" class="btn-confirm-no" id="reset-confirm-no">Keep them</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Printable 2-Up Real Bookmark Cutout Sheet -->
+  <div class="print-sheet" id="print-sheet" aria-hidden="true">
+    <div class="print-header">
+      <p>Cut along the dashed outline, punch a tiny hole at the top if you like, and tuck into your favorite book!</p>
+    </div>
+    <div class="print-bookmark-pair" id="print-bookmark-pair"></div>
+  </div>
+
+  <!-- Achievement / Feedback Toast -->
+  <div class="achievement-toast" id="achievement-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
